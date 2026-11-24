@@ -32,7 +32,7 @@ test_functions=$(grep -Eh '^void [a-z0-9_]+\(\)' $test_files \
 
 test_header="rs-core/unit-test.hpp"
 
-for subdir in src/*; do
+for subdir in src/* src/*/*; do
     local_test_header="$subdir/unit-test.hpp"
     if [ -f "$local_test_header" ]; then
         test_header="${local_test_header#*/}"
