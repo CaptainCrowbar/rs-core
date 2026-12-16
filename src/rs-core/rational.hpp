@@ -12,6 +12,7 @@
 #include <concepts>
 #include <format>
 #include <functional>
+#include <iterator>
 #include <limits>
 #include <optional>
 #include <ranges>
@@ -187,14 +188,14 @@ namespace RS {
         auto rem = abs_this.num_ % abs_this.den_;
 
         if (quo != T{0}) {
-            out += std::format("{}", quo);
+            std::format_to(std::back_inserter(out), "{}", quo);
             if (rem != T{0}) {
                 out += ' ';
             }
         }
 
         if (rem != T{0}) {
-            out += std::format("{}/{}", rem, den_);
+            std::format_to(std::back_inserter(out), "{}/{}", rem, den_);
         }
 
         return out;

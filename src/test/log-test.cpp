@@ -1,7 +1,6 @@
 #include "rs-core/log.hpp"
 #include "rs-core/io.hpp"
 #include "rs-core/unit-test.hpp"
-#include <cstdio>
 #include <filesystem>
 #include <format>
 #include <memory>
@@ -24,7 +23,6 @@ void test_rs_core_log_message() {
     {
         std::shared_ptr<Log> logptr;
         TRY(logptr = std::make_shared<Log>(logfile));
-        // TRY(logptr->enable());
         line_number = __LINE__;
         TRY((*logptr)({"Hello"}));
     }
@@ -61,15 +59,6 @@ void test_rs_core_log_message() {
     TEST(! std::filesystem::exists(logfile));
 
 }
-
-// void test_rs_core_log_terminal() {
-
-//     Log log(stdout, Log::defaults | Log::date | Log::colour);
-//     TRY(log({"Answer {}", 42}));
-//     TRY(log({"Project {}", 2501}));
-//     TRY(log({"Agent {} ❤️ {}", 86, 99}));
-
-// }
 
 void test_rs_core_log_context() {
 

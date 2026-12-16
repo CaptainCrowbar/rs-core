@@ -4,7 +4,6 @@
 #include <cmath>
 #include <concepts>
 #include <cstddef>
-#include <print>
 #include <random>
 
 using namespace RS;
@@ -13,8 +12,6 @@ namespace {
 
     template <std::floating_point T, std::size_t N>
     void spherical_surface_test() {
-
-        // std::println("{}", N);
 
         static constexpr auto iterations = 10'000uz;
 
@@ -47,8 +44,6 @@ namespace {
 
     template <std::floating_point T, std::size_t N>
     void spherical_volume_test() {
-
-        // std::println("{}", N);
 
         static constexpr auto iterations = 10'000uz;
 
