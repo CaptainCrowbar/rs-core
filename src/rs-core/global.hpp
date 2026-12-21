@@ -77,6 +77,10 @@ namespace RS {
     concept UnsignedIntegral = Integral<T>
         && ! std::numeric_limits<T>::is_signed;
 
+    template <typename T>
+    concept NonIntegralArithmetic = Arithmetic<T>
+        && ! Integral<T>;
+
     // Range concepts
 
     template <typename T>

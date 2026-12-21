@@ -53,6 +53,7 @@ template <typename T> concept UnsignedIntegral;
 template <typename T> concept FloatingPoint;
 template <typename T> concept FixedPointArithmetic;
 template <typename T> concept RationalArithmetic;
+template <typename T> concept NonIntegralArithmetic;
 template <typename T> concept Arithmetic;
 ```
 
@@ -67,6 +68,11 @@ custom constants, `is_fixed_point` and `is_rational.` Any type that matches
 either of these is excluded from matching any of the integer or floating
 point concepts even if their properties would otherwise qualify them. It is
 legal for a type to match both of these.
+
+The `NonIntegralArithmetic` concept matches any arithmetic type that does not
+match `Integral.` This includes all types that match `FloatingPoint,
+FixedPointArithmetic,` or `RationalArithmetic,` but may also include other
+user-defined types.
 
 The `Arithmetic` concept matches any type that matches any of the other
 concepts listed here.

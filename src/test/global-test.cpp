@@ -133,6 +133,16 @@ void test_rs_core_global_arithmetic_concepts() {
     TEST(! Arithmetic<char32_t>);
     TEST(! Arithmetic<int*>);
     TEST(! Arithmetic<std::string>);
+    TEST(! NonIntegralArithmetic<int>);
+    TEST(! NonIntegralArithmetic<unsigned>);
+    TEST(! NonIntegralArithmetic<std::int64_t>);
+    TEST(! NonIntegralArithmetic<std::uint64_t>);
+    TEST(NonIntegralArithmetic<double>);
+    TEST(! NonIntegralArithmetic<bool>);
+    TEST(! NonIntegralArithmetic<char>);
+    TEST(! NonIntegralArithmetic<char32_t>);
+    TEST(! NonIntegralArithmetic<int*>);
+    TEST(! NonIntegralArithmetic<std::string>);
 
     TEST_EQUAL(select(86),     "SignedIntegral");
     TEST_EQUAL(select(99u),    "UnsignedIntegral");
