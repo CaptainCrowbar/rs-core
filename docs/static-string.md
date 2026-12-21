@@ -14,21 +14,21 @@ namespace RS;
 
 ## Static string class
 
-This is a compile-time string, usable as a template parameter, [based on an
+This is a compile-time string, usable as a template parameter, based on [an
 idea by Braden Ganetsky](https://blog.ganets.ky/StaticString/).
 
 ```c++
 template <std::size_t N>
 struct StaticString {
 
-    static constexpr auto length = N;
+    static constexpr std::size_t length = N;
 
     std::array<char, N + 1> chars;
 
     constexpr StaticString(const char (&src)[N + 1]) noexcept;
 
-    constexpr auto begin() const noexcept;
-    constexpr auto end() const noexcept;
+    constexpr const char* begin() const noexcept;
+    constexpr const char* end() const noexcept;
     constexpr bool empty() const noexcept;
     constexpr std::size_t size() const noexcept;
     std::string str() const noexcept;
@@ -38,8 +38,9 @@ struct StaticString {
 };
 ```
 
-Static string type. The constructor expects a quoted string literal (the `N+1`
-in the argument accounts for the null terminator).
+Static string type. The constructor expects a quoted string literal. The
+string in the `chars` array is always null terminated. Behaviour is undefined
+if this array is written to.
 
 ```c++
 template <std::size_t N>
