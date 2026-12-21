@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.30)
 # version.hpp.
 
 project(rs-core
-    VERSION 0.1.239
+    VERSION 0.1.240
     LANGUAGES CXX
 )
 
@@ -128,6 +128,7 @@ add_executable(${unittest}
     test/rational-mp-integer-string-conversion-test.cpp
     test/root-finding-test.cpp
     test/scope-test.cpp
+    test/static-string-test.cpp
     test/statistics-test.cpp
     test/terminal-test.cpp
     test/thread-pool-test.cpp

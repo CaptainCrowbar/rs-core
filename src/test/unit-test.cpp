@@ -237,6 +237,7 @@ void test_rs_core_root_finding_newton_raphson();
 void test_rs_core_scope_guard();
 void test_rs_core_scope_guard_saved_container_size();
 void test_rs_core_scope_guard_saved_value();
+void test_rs_core_static_string();
 void test_rs_core_statistics_univariate();
 void test_rs_core_statistics_bivariate();
 void test_rs_core_statistics_combination();
@@ -525,6 +526,7 @@ int main(int argc, char** argv) {
     call_me_maybe(test_rs_core_scope_guard, "test_rs_core_scope_guard");
     call_me_maybe(test_rs_core_scope_guard_saved_container_size, "test_rs_core_scope_guard_saved_container_size");
     call_me_maybe(test_rs_core_scope_guard_saved_value, "test_rs_core_scope_guard_saved_value");
+    call_me_maybe(test_rs_core_static_string, "test_rs_core_static_string");
     call_me_maybe(test_rs_core_statistics_univariate, "test_rs_core_statistics_univariate");
     call_me_maybe(test_rs_core_statistics_bivariate, "test_rs_core_statistics_bivariate");
     call_me_maybe(test_rs_core_statistics_combination, "test_rs_core_statistics_combination");

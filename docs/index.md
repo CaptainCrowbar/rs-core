@@ -49,6 +49,7 @@ Requires C++23. Not yet tested on all compilers.
     * [`rs-core/character.hpp` -- Character functions](character.html)
     * [`rs-core/format.hpp` -- Formatting and parsing](format.html)
     * [`rs-core/markup.hpp` -- Text markup](markup.html)
+    * [`rs-core/static-string.hpp` -- Static string](static-string.html)
 * Type system utilities
     * [`rs-core/alias.hpp` -- Hard type alias](alias.html)
     * [`rs-core/enum.hpp` -- Enumeration helpers](enum.html)
