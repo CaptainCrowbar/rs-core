@@ -2,6 +2,7 @@
 
 #include "rs-core/global.hpp"
 #include <algorithm>
+#include <cstddef>
 #include <string>
 #include <string_view>
 
@@ -59,6 +60,37 @@ namespace RS {
         std::string out(str);
         std::transform(out.begin(), out.end(), out.begin(), ascii_toupper);
         return out;
+    }
+
+    // Unicode functions
+
+    constexpr bool is_usv(char32_t c) noexcept {
+        return c <= 0xd7ff || (c >= 0xe000 && c <= 0x10'ffff);
+    }
+
+    inline bool append_utf8(char32_t c, std::string& str) {
+
+        if (c <= 0x7f) {
+            str += static_cast<char>(c);
+            return true;
+        } else if (! is_usv(c)) {
+            return false;
+        }
+
+        auto n = c <= 0x7ff ? 2 : c <= 0xffff ? 3 : 4;
+        str.reserve(str.size() + static_cast<std::size_t>(n));
+        auto x = ~ (0xffu >> n);
+        n = 6 * (n - 1);
+        x += c >> n;
+        str += static_cast<char>(x);
+
+        for (n -= 6; n >= 0; n -= 6) {
+            x = 0x80u + ((c >> n) & 0x3fu);
+            str += static_cast<char>(x);
+        }
+
+        return true;
+
     }
 
 }

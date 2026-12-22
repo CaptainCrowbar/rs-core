@@ -77,3 +77,19 @@ std::string ascii_uppercase(std::string_view str);
 ```
 
 Convert case in a string. Non-ASCII bytes are copied unchanged.
+
+## Unicode functions
+
+```c++
+constexpr bool is_usv(char32_t c) noexcept;
+```
+
+True if the character is a valid Unicode scalar value: code points less than
+`U+10000,` excluding `U+D800..DFFF.`
+
+```c++
+bool append_utf8(char32_t c, std::string& str);
+```
+
+Appends the character in UTF-8 form to the string. If the character is not a
+valid USV, it leaves the string unchanged and returns false.

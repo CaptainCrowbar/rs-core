@@ -275,14 +275,3 @@ void test_rs_core_character_properties_32bit() {
     TEST(ascii_toupper32(U'\uffff') == U'\uffff');  TEST(ascii_tolower32(U'\uffff') == U'\uffff');
 
 }
-
-void test_rs_core_character_string_case_conversion() {
-
-    TEST_EQUAL(ascii_lowercase("Hello World"),  "hello world");
-    TEST_EQUAL(ascii_lowercase("hello world"),  "hello world");
-    TEST_EQUAL(ascii_lowercase("HELLO WORLD"),  "hello world");
-    TEST_EQUAL(ascii_uppercase("Hello World"),  "HELLO WORLD");
-    TEST_EQUAL(ascii_uppercase("hello world"),  "HELLO WORLD");
-    TEST_EQUAL(ascii_uppercase("HELLO WORLD"),  "HELLO WORLD");
-
-}

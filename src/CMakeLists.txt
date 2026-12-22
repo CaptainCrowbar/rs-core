@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.30)
 # version.hpp.
 
 project(rs-core
-    VERSION 0.1.242
+    VERSION 0.1.243
     LANGUAGES CXX
 )
 
@@ -60,7 +60,8 @@ add_executable(${unittest}
     test/bitwise-integer-large-binary-35-test.cpp
     test/bitwise-integer-large-binary-100-test.cpp
     test/bitwise-integer-misc-test.cpp
-    test/character-test.cpp
+    test/character-conversion-test.cpp
+    test/character-properties-test.cpp
     test/compress-test.cpp
     test/constants-test.cpp
     test/dice-basic-test.cpp
